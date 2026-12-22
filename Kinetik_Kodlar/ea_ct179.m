@@ -19,6 +19,7 @@ assert(w(end)==r.W_kg && all(isfinite(z)) && all(z>=min(0,eq)-1e-7 & z<=max(0,eq
 z=max(min(0,eq),min(max(0,eq),z));
 r.xi=z(end);
 r.X=r.xi/F(2); r.Fout=F+nu*r.xi;
+% [1] NIST SRD 69 doi:10.18434/T4D303. Liquid formation enthalpies at 298.15 K.
 hf=[-483.52;-276;-480.57;-285.83]; % NIST WebBook, kJ/mol
 r.Qrx=(1000*nu'*hf+nu'*p.Cpl(:)*(T-298.15))*r.xi/3600;
 if ~profil, return; end
@@ -39,6 +40,7 @@ if isnan(e), e=c.void_sweep; end
 validateattributes(mm,{'double'},{'scalar','finite','positive'})
 validateattributes(e,{'double'},{'nonempty','vector','finite','>',0,'<',1})
 dp=mm/1000; e=e(:);
+% [14] Ergun equation review doi:10.1155/2014/548482. Bed inputs are assumptions.
 visc=trapz(h,150*mu.*u)/dp^2/1000.*(1-e).^2./e.^3;
 inert=trapz(h,1.75*rho.*u.^2)/dp/1000.*(1-e)./e.^3;
 loss=visc+inert;
