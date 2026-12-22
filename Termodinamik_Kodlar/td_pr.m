@@ -1,4 +1,5 @@
 function [Z, V, phi, HR, SR] = td_pr(i, P, T, sivi, p)
+% [12] Peng-Robinson doi:10.1021/i160057a011.
 % TD_PR  Peng-Robinson hal denklemi (SVNA Tablo 3.1); sivi = true -> en kucuk kok
 Tr = T/p.Tc(i); Pr = P/p.Pc(i); w = p.w(i);
 k  = 0.37464 + 1.54226*w - 0.26992*w^2;
