@@ -6,7 +6,24 @@ Etanol ve asetik asidin esterleşmesiyle yılda **90.000 ton saf etil asetat** �
 
 ## R-101 · Purolite CT179
 
-%99,7 saflık ve 90.000 ton/yıl tasarım hedefleridir. Yeni kinetikle tüm tesis için üretim, saflık ve geri dönüşlerin MATLAB ile yeniden doğrulanması gerekir.
+### Geri dönüşler dahil proses sonuçları
+
+MATLAB R2026b ile 90 dış iterasyonda yakınsama sağlandı. Üretim hedefi aşıldı. Ürün saflığı %99,7000 alt sınırının 0,0263 yüzde puan altında kaldı.
+
+| Gösterge | Sonuç |
+|---|---:|
+| Saf etil asetat (8.000 saat/yıl) | 90.170,69 ton/yıl |
+| Ürün saflığı (kütlece) | %99,6737 |
+| R-101 tek geçiş etanol dönüşümü | %77,4909 |
+| Bu giriş bileşiminde sıfır net hız sınırı | %77,5467 |
+| Reaktör ısı yükü | −224,42 kW |
+| Ergun basınç kaybı (boşluk 0,45) | 4,914 kPa |
+| MATLAB kütle dengesi farkı | −0,000153267 kg/h |
+| Simulink kütle dengesi farkı | −0,000153271 kg/h |
+
+[Performans](Kinetik_Veriler/kpi.csv) · [Akımlar](Kinetik_Veriler/Akimlar_MATLAB.csv) · [R-101](Kinetik_Veriler/ct179_v7.csv) · [Simulink modeli](Simulink/EA_V7_MATLAB_Kutle.slx)
+
+MATLAB testleri geçti. Simulink modeli MATLAB akımlarını kullanarak iki bölüm ve tesis geneli için kütle denkliklerini kontrol eder. [Simulink çıktısındaki](Kinetik_Veriler/simcheck.csv) üç değer bu sırayla kg/h cinsindendir. Sonuçlar model tahminidir. Kern tablolarındaki NaN değerleri hesaplanmamış basınç kayıplarını gösterir.
 
 R-101 izotermal dolgulu yatak modelinde her geri dönüş adımında mol kesirleri güncellenir. İlerleme hızı dξ/dW = 3600 (k₊ xHAc^1,5 xEtOH − k₋ xEtOAc xH₂O) ile hesaplanır. Debiler kmol/h, W kg katalizör, T kelvin ve k birimi kmol/(kg katalizör·s) olarak kullanılır.
 
