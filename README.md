@@ -4,17 +4,29 @@ Etanol ve asetik asidin esterleşmesiyle yılda **90.000 ton saf etil asetat** �
 
 **Asetik asit + Etanol ⇌ Etil asetat + Su**
 
-## Tasarım sonuçları
+## R-101 · Purolite CT179
 
-| Gösterge | MATLAB | CHEMCAD |
-|---|---:|---:|
-| Kütlece etil asetat (%) | 99,6715 | 99,7178 |
-| Saf etil asetat (ton/yıl) | 90.172,04 | 90.156,09 |
-| Etanol dönüşümü (%) | 77,74 | 78,71 |
+%99,7 saflık ve 90.000 ton/yıl tasarım hedefleridir. Yeni kinetikle tüm tesis için üretim, saflık ve geri dönüşlerin MATLAB ile yeniden doğrulanması gerekir.
 
-Başlıktaki %99,7 bir ondalığa yuvarlanmıştır. MATLAB sonucu kesin bir %99,7000 alt sınırının 0,0285 yüzde puan altındadır. Değerler kayıtlı simülasyon sonuçlarıdır.
+R-101 izotermal dolgulu yatak modelinde her geri dönüş adımında mol kesirleri güncellenir. İlerleme hızı dξ/dW = 3600 (k₊ xHAc^1,5 xEtOH − k₋ xEtOAc xH₂O) ile hesaplanır. Debiler kmol/h, W kg katalizör, T kelvin ve k birimi kmol/(kg katalizör·s) olarak kullanılır.
 
-**R-101 modelinin sınırı** — CT171 için hız verisi bulunmadığından 75 °C ve 321 kPa giriş basıncıyla modellenen 15 m³ yatakta denge dönüşümünün %95’ine ulaşıldığı varsayılmıştır. CT179 senaryosu ayrı tutulmuştur.
+- k₊ = 4240 exp(−48300/(8,314 T))
+- k₋ = 455000 exp(−66200/(8,314 T))
+- [Hangx vd., INTINT D22 (2001), Tablo 1](https://www.scribd.com/document/191532370/22) deneyleri 55 ve 65 °C'dedir. 75 °C sonucu ekstrapolasyondur.
+
+### Sabit besleme kontrolü
+
+Girişte sırasıyla 386,330 kmol/h asetik asit, 164,553 etanol, 25,704 etil asetat ve 52,951 su alınır. Yatak 15 m³, çap 1,90 m ve giriş basıncı 321 kPa'dır. [Dolum senaryoları](Kinetik_Veriler/CT179_sabit_besleme.csv) aynı besleme için hesaplanmıştır.
+
+| Varsayılan yükleme (kg/m³) | Katalizör (kg) | Etanol dönüşümü (%) |
+|---:|---:|---:|
+|385|5.775|75,788|
+|577,5|8.662,5|77,244|
+|770|11.550|77,499|
+
+Bu beslemede sıfır net hız sınırı %77,554'tür. Geri dönüşler değiştikçe sınır da değişir. 770 kg/m³, 1 mm tane çapı ve 0,40–0,50 boşluk ön tasarım varsayımlarıdır. Islak/kuru kütle bazı ve işletme koşullarındaki dolum doğrulanmalıdır. Parametreler Simulink/Hesaplar/Kod/Reaktor/ea_ct179_veri.m içindedir.
+
+Bağımsız doğrulama için ana klasörde `python Kinetik_Kodlar/ct179_test.py` çalıştırılır. Bu test sabit beslemede üç referans kütleyi ve 18 hacim–dolum kombinasyonunu denetler.
 
 ## Dosyalar
 
@@ -25,8 +37,8 @@ Tam kaynak ağacını ve bağımlılıkları [Etil_Asetat.zip](Etil_Asetat.zip) 
 | Termodinamik_Kodlar | Saf madde özellikleri, fugasite, UNIFAC ve esterleşme dengesi |
 | Termodinamik_Veriler | 25 °C ve 0,1–20 atm için tablolar, NIST karşılaştırmaları ve enerji verileri |
 | Kinetik_Kodlar | Reaktör, katalizör, denge ve kinetik hesapları |
-| Kinetik_Veriler | CT171 ve CT179 sonuçları, Ergun taraması, akımlar ve kpi.csv |
-| Simulink | Güncel kütle denkliği modeli, hesap kodları ve önceki üç model |
+| Kinetik_Veriler | CT179 sabit besleme sonuçları ve önceki V6/7b karşılaştırmaları |
+| Simulink | Kütle denkliği modelini oluşturan kod ve önceki üç model |
 
 ## MATLAB ile çalıştırma
 
@@ -48,7 +60,7 @@ cd Simulink/Hesaplar
 bagimsiz
 ~~~
 
-Bu komut Kod dizinindeki uyumlu reaktör ve kolon fonksiyonlarını kullanır. Sonuclar/Eslesik altında sonuçları ve EA_V7_MATLAB_Kutle.slx dosyasını oluşturur. Son adım Simulink gerektirir. Kayıtlı karşılaştırma tabloları ayrıca Kinetik_Veriler dizinindedir.
+Bu komut Kod dizinindeki uyumlu reaktör ve kolon fonksiyonlarını kullanır. Sonuclar/Eslesik altında sonuçları ve EA_V7_MATLAB_Kutle.slx dosyasını oluşturur. Son adım Simulink gerektirir. MATLAB kontrolleri için aynı klasörde `addpath("Kod/V7"); M=ea_v7_test();` çalıştırılır.
 
 ### Önceki modeller
 
