@@ -4,6 +4,14 @@ Etanol ve asetik asidin esterleşmesiyle yılda **90.000 ton saf etil asetat** �
 
 **Asetik asit + Etanol ⇌ Etil asetat + Su**
 
+## Tasarım girdileri ve veri kaynakları
+
+[Fiziksel sabitler, DOI kayıtları ve doğrulama durumu](KAYNAKLAR.md) · [Kaynak paketi](Etil_Asetat.zip)
+
+Beslemeler %99,99 proses dönüşümü hedefiyle, kolon çalışma koşulları ise azeotrop verileriyle tasarımcı tarafından seçilmiştir. Dip ürün koşulları tasarım kabulleridir. Kayıtlı çözümde toplam etanol dönüşümü %99,9448’dir. Aşağıdaki tek geçiş dönüşümü yalnız reaktör içindir.
+
+Hesap, dış simülatör verisi okumadan geri dönüşleri sıfırdan çözer. CHEMCAD ile kıyaslama yalnız hesap bittikten sonra, dışarıda yapılır. Eski kalibrasyonlar güncel paketten çıkarıldı. CSV dosyaları önceki doğrulanmış CT179 çalışmasının çıktılarıdır.
+
 ## R-101 · Purolite CT179
 
 ### Geri dönüşler dahil proses sonuçları
@@ -54,8 +62,8 @@ Tam kaynak ağacını ve bağımlılıkları [Etil_Asetat.zip](Etil_Asetat.zip) 
 | Termodinamik_Kodlar | Saf madde özellikleri, fugasite, UNIFAC ve esterleşme dengesi |
 | Termodinamik_Veriler | 25 °C ve 0,1–20 atm için tablolar, NIST karşılaştırmaları ve enerji verileri |
 | Kinetik_Kodlar | Reaktör, katalizör, denge ve kinetik hesapları |
-| Kinetik_Veriler | CT179 sabit besleme sonuçları ve önceki V6/7b karşılaştırmaları |
-| Simulink | Kütle denkliği modelini oluşturan kod ve önceki üç model |
+| Kinetik_Veriler | CT179 sabit besleme sonuçları ve CT179 proses sonuçları |
+| Simulink | CT179 hesap kodları ve Simulink kütle dengesi modeli |
 
 ## MATLAB ile çalıştırma
 
@@ -78,14 +86,3 @@ bagimsiz
 ~~~
 
 Bu komut Kod dizinindeki uyumlu reaktör ve kolon fonksiyonlarını kullanır. Sonuclar/Eslesik altında sonuçları ve EA_V7_MATLAB_Kutle.slx dosyasını oluşturur. Son adım Simulink gerektirir. MATLAB kontrolleri için aynı klasörde `addpath("Kod/V7"); M=ea_v7_test();` çalıştırılır.
-
-### Önceki modeller
-
-Simulink/Onceki altında Simulink_1_Kisim, Simulink_2_Kisim ve Simulink_Tam modelleri kendi yardımcı dosyalarıyla saklanır. Tam proses modelini yeniden kurmak için aşağıdaki komutları bir çalışma kopyasında yürütün.
-
-~~~matlab
-cd Simulink/Onceki/Simulink_Tam
-ea_simulink_tam_kur
-~~~
-
-Bu eski modellerin parametreleri güncel tasarımdan farklı olabilir.
